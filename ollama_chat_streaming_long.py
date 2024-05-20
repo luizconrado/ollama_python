@@ -16,7 +16,8 @@ def chat_with_ollama():
             try:
                 # Create a stream to receive the chat responses.
                 stream = ollama.chat(
-                    model='gemma:2b',
+                    model='llama3:latest',
+                    # model='llama3:70b-instruct-q5_0',
                     messages=messages,
                     stream=True,
                 )
