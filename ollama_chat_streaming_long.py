@@ -16,10 +16,11 @@ def chat_with_ollama():
             try:
                 # Create a stream to receive the chat responses.
                 stream = ollama.chat(
-                    model='llama3:latest',
+                    model='llama3',
                     # model='llama3:70b-instruct-q5_0',
                     messages=messages,
                     stream=True,
+                    options={'verbose': True, 'ctx_num': 8000, 'temperature': 0.3}
                 )
 
                 # Collect all parts of the response into a complete message.
