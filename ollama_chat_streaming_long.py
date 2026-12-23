@@ -1,5 +1,6 @@
 import ollama
 
+
 def chat_with_ollama():
     messages = []  # Initialize an empty list to store the conversation history.
 
@@ -16,11 +17,11 @@ def chat_with_ollama():
             try:
                 # Create a stream to receive the chat responses.
                 stream = ollama.chat(
-                    model='llama3',
-                    # model='llama3:70b-instruct-q5_0',
+                    model='muse-glimmer-1.5:30b-nvfp4',
+                    think='low',
                     messages=messages,
                     stream=True,
-                    options={'verbose': True, 'ctx_num': 8000, 'temperature': 0.3}
+                    options={'num_ctx': 8000, 'temperature': 0.3}
                 )
 
                 # Collect all parts of the response into a complete message.
@@ -30,14 +31,13 @@ def chat_with_ollama():
                     complete_response += partial_response
             except Exception as e:
                 print(f"Error retrieving response: {e}")
-                # Optionally, break or continue based on your error handling preference.
+                messages.pop()  # Drop the unanswered message so it is not sent again.
                 continue  # Skip to the next iteration of the loop.
 
-            # print(complete_response, flush=True)  # Print the aggregated response.
             print()
 
-            # Append the system's complete response to maintain conversation context.
-            messages.append({'role': 'system', 'content': complete_response})
+            # Append the assistant's complete response to maintain conversation context.
+            messages.append({'role': 'assistant', 'content': complete_response})
         except KeyboardInterrupt:
             # Handle cases where the user interrupts the program (e.g., with Ctrl+C).
             print("\nChat interrupted. Goodbye!")
@@ -46,6 +46,7 @@ def chat_with_ollama():
             # Catch-all for any other unexpected errors.
             print(f"An unexpected error occurred: {e}")
             break  # Exit the loop and end the session for safety.
+
 
 if __name__ == "__main__":
     chat_with_ollama()

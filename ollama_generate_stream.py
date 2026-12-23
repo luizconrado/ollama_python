@@ -9,13 +9,7 @@ def list_models():
         list: A sorted list of model names.
     """
     try:
-        models = ollama.list().values()  # This retrieves the list of models
-        model_names = []
-        for model in models:
-            for item in model:
-                model_names.append(item['name'])
-        model_names.sort()  # Sort the model names alphabetically
-        return model_names
+        return sorted(model.model for model in ollama.list().models)
     except Exception as e:
         print(f"Error retrieving models: {e}")
         return []
@@ -75,14 +69,13 @@ def main():
         if user_content.lower() == "quit":
             break
 
-        user_input = f"Instruction: {user_instruction}. Please, do it using this content: {user_content}"
-
         # Call the generate function from Ollama with error handling
         try:
             for part in ollama.generate(model=model_name,
                                         system=user_instruction,
                                         prompt=user_content,
-                                        options={'ctx_num': 8000, 'temperature': 0.2, 'seed': 1},
+                                        think=False,  # Uses the lowest level if a model always thinks.
+                                        options={'num_ctx': 8000, 'temperature': 0.2, 'seed': 1},
                                         stream=True
                                         ):
                 print(part['response'], end='', flush=True)
